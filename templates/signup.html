@@ -1,0 +1,102 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+{% block head%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smartfit Trainer - Transform Your Body</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+{%endblock head %}
+{% block body %}
+<body>
+
+<div class="container">
+
+    <!-- LEFT HERO -->
+    <div class="hero-section">
+        <img src="https://i.pinimg.com/1200x/64/79/96/647996738c8582c7a9ecc1abb384e005.jpg"
+             alt="Fitness motivation"
+             class="hero-image">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="logo">
+                <div class="logo-icon">🏋️</div>
+                <span class="logo-text">SMARTFIT TRAINER</span>
+            </div>
+
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-white">TRANSFORM</span><br>
+                    <span class="title-gradient">YOUR BODY</span>
+                </h1>
+                <p class="hero-description">
+                    WITH AI SMARTFIT TRAINNER .
+                </p>
+            </div>
+
+            <div class="hero-footer">
+                <div class="footer-line"></div>
+                <p class="footer-text">START YOUR FITNESS JOURNEY TODAY</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="form-section">
+        <div class="form-container">
+
+            <div class="form-header">
+                <h2 class="form-title">WELCOME TO SMARTFIR TRAINNER </h2>
+                <p class="form-subtitle">signup to continue</p>
+            </div>
+
+            <form class="signup-form" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">username</label>
+                    <input type="text" name="username" class="form-input" placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" id="email"class="form-input" placeholder="Enter @email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name ="password1" id ="password1" class="form-input" placeholder="Enter password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirme Password</label>
+                    <input type="password" name ="password2" id ="password2" class="form-input" placeholder="Confirm password">
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <br>
+            <p class="account-text">
+               I already have an account
+               <a href="{% url 'login' %}" class="account-created">Login</a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+{% endblock body %}
+</html>
+
+
+
+ 

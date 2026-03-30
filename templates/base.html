@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Smart Fit Trainer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+{% block nav %}
+<!-- ===== NAVBAR START ===== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="logo">
+            <div class="logo-icon">🏋️</div>
+            <span>SMART-FIT <span class="text-primary">TRAINER</span></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}#services">Services</a></li>
+            <li><a href="{% url 'home' %}#about">About</a></li>
+            <li><a href="{% url 'home' %}#contact">Contact</a></li>
+        </ul>
+
+        {% if request.user.is_authenticated %}
+            <span style="color:white; margin-right:15px;">
+                {{ request.user.username }}
+            </span>
+
+            <a href="{% url 'user_logout' %}" class="btn btn-outline">
+                Logout
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary">
+                Login
+            </a>
+        {% endif %}
+    </div>
+</nav>
+{% endblock nav %}
+<!-- ===== NAVBAR END ===== -->
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

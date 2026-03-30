@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+{% block head %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart-Fit Trainer</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+{% endblock head %}
+{% block content %}
+{% block body %}
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">🏋️</div>
+        <span>SMART-FIT <span class="text-primary">TRAINER</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Authentication Section -->
+      {% if request.user.is_authenticated %}
+          <span style="color:white; margin-right:15px;">
+              User : {{ request.user.username }}
+          </span>
+          <span style="color:white; margin-right:15px;">
+              User ID : {{ request.user.id }}
+          </span>
+
+          {% comment %} <a href="{% url 'register' %}" class="btn btn-primary">
+              GET START FOR FREE
+          </a> {% endcomment %}
+
+          <a href="{% url 'user_logout' %}" class="btn btn-outline">
+              Logout
+          </a>
+      {% else %}
+          <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">
+              SIGNUP NOW
+          </a>
+      {% endif %}
+
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Transform Your Body & Mind</span>
+      </div>
+
+      <h1 style="font-size: 60px">
+        Discipline builds champions. <br>
+        <span class="text-gradient">Greatness is trained, not given.</span>
+      </h1>
+
+      <p>
+        Join Smart-Fit Trainer and experience personalized training programs,
+        expert coaches, and a community that pushes you beyond limits.
+      </p>
+     {% if request.user.is_authenticated %}
+
+     {% if user_profile %}
+        <a href="{% url 'diet_result' %}" class="btn btn-primary btn-lg">
+            View My Diet Plan →
+        </a>
+     {% else %}
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+            Complete Registration →
+        </a>
+     {% endif %}
+
+     {% else %}
+       <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+          Login First →
+       </a>
+     {% endif %}
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 Smart-Fit Trainer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value">10K+</span>
+          <span class="stat-label">Active Members</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">50+</span>
+          <span class="stat-label">Expert Trainers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">99%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Offer</span>
+        <h2>OUR <span class="text-gradient">SERVICES</span></h2>
+        <p>Comprehensive fitness solutions designed to transform your body and elevate your performance.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏋️</div>
+          <h3>Personal Training</h3>
+          <p>One-on-one sessions with certified trainers tailored to your specific fitness goals.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👥</div>
+          <h3>Group Classes</h3>
+          <p>High-energy group workouts including HIIT, yoga, spinning, and strength training.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">❤️</div>
+          <h3>Nutrition Planning</h3>
+          <p>Custom meal plans designed by nutritionists to fuel your performance.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>HIIT Training</h3>
+          <p>Intense interval workouts that maximize calorie burn and boost metabolism.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎯</div>
+          <h3>Goal Tracking</h3>
+          <p>Smart technology to monitor your progress and keep you accountable.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏆</div>
+          <h3>Competitions</h3>
+          <p>Monthly challenges and competitions to push your limits and win prizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Modern gym interior">
+          <div class="experience-badge">
+            <span class="exp-number">15+</span>
+            <span class="exp-text">Years Experience</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="section-tag">About Us</span>
+          <h2>MORE THAN JUST<br><span class="text-gradient">A GYM</span></h2>
+          <p>At Smart-Fit Trainer, we believe fitness is a journey, not a destination. Our mission is to provide you with the tools, guidance, and community you need to achieve lasting transformation.</p>
+          <ul class="features-list">
+            <li>✓ State-of-the-art equipment</li>
+            <li>✓ 24/7 gym access</li>
+            <li>✓ Certified professional trainers</li>
+            <li>✓ Personalized workout plans</li>
+            <li>✓ Nutrition guidance included</li>
+            <li>✓ Community support system</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Learn More About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2>CONTACT <span class="text-gradient">US</span></h2>
+        <p>Ready to start your fitness journey? Reach out to us and let's make it happen.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-wrapper">
+          <h3>SEND US A MESSAGE</h3>
+          <form class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Doe">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+1 (555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us about your fitness goals..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>123 Fitness Street, Gym City, GC 12345</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+1 (555) 123-4567</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@smartfittrainer.com</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4>Hours</h4>
+              <p>Open 24/7</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">🏋️</div>
+            <span>SMART-FIT <span class="text-primary">TRAINER</span></span>
+          </a>
+          <p>Transform your body and mind with our world-class training programs and expert coaches. Your fitness journey starts here.</p>
+          <div class="social-links">
+            <a href="#">📷</a>
+            <a href="#">📘</a>
+            <a href="#">🐦</a>
+            <a href="#">📺</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Personal Training</a></li>
+            <li><a href="#">Group Classes</a></li>
+            <li><a href="#">Nutrition</a></li>
+            <li><a href="#">HIIT</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Smart-Fit Trainer. All rights reserved.</p>
+        <p>Designed with 💪 for fitness enthusiasts</p>
+      </div>
+    </div>
+  </footer>
+</body>
+{% endblock body %}
+{% endblock %}
+</html>

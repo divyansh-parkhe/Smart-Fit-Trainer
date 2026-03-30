@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+
+{% block title %}Diet Result{% endblock %}
+<br>
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Your AI Diet Plan - {{ user.username }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #121222 50%, #142243 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e11111, #be22ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        .user-badge {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 50px;
+            padding: 8px 24px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #4ade80;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            padding-left: 16px;
+            border-left: 4px solid #4ade80;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(74, 222, 128, 0.15);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(74, 222, 128, 0.15);
+        }
+        .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4ade80;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .stat-sub {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Macros */
+        .macros-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .macro-card {
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .macro-card.protein {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .macro-card.carbs {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.08));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .macro-card.fats {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(219, 39, 119, 0.08));
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+        .macro-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: block;
+        }
+        .macro-card.protein .macro-value { color: #fbbf24; }
+        .macro-card.carbs .macro-value { color: #3b82f6; }
+        .macro-card.fats .macro-value { color: #ec4899; }
+        .macro-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Meal Cards */
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .meal-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(74, 222, 128, 0.12);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s;
+        }
+        .meal-card:hover { transform: translateY(-3px); }
+        .meal-card .meal-icon { font-size: 2rem; margin-bottom: 10px; }
+        .meal-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 10px;
+        }
+        .meal-card p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* Regenerate Button */
+        .regen-section { text-align: center; margin: 40px 0; }
+        .regen-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4ade80, #22d3ee);
+            color: #0f172a;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .regen-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(74, 222, 128, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .macros-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .meals-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <br>
+            <h1>🧠 Your AI Diet Plan</h1>
+            <p>Personalized nutrition powered by machine learning</p>
+            <div class="user-badge">
+                👤 {{ user.username }} &nbsp;|&nbsp; {{ user_profile.fitness_goal|title }} &nbsp;|&nbsp; {{ user_profile.diet_type|upper }}
+            </div>
+        </div>
+
+        <!-- Section 1: Body Analysis -->
+        <h2 class="section-title">📊 Body Analysis</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-value">{{ analysis.bmi }}</div>
+                <div class="stat-label">BMI</div>
+                <div class="stat-sub">{{ analysis.bmi_category }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏋️</div>
+                <div class="stat-value">{{ analysis.body_fat_percentage }}%</div>
+                <div class="stat-label">Body Fat</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value">{{ analysis.bmr }}</div>
+                <div class="stat-label">BMR (cal)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">{{ analysis.daily_calories }}</div>
+                <div class="stat-label">Daily Target (cal)</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Macros -->
+        <h2 class="section-title">💪 Macro Breakdown</h2>
+        <div class="macros-grid">
+            <div class="macro-card protein">
+                <span class="macro-value">{{ analysis.protein_grams }}g</span>
+                <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-card carbs">
+                <span class="macro-value">{{ analysis.carbs_grams }}g</span>
+                <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-card fats">
+                <span class="macro-value">{{ analysis.fats_grams }}g</span>
+                <span class="macro-label">Fats</span>
+            </div>
+        </div>
+
+        <!-- Section 3: AI Diet Plan -->
+        <h2 class="section-title">🥗 AI-Generated Diet Plan</h2>
+        <div class="meals-grid">
+            <div class="meal-card">
+                <div class="meal-icon">🌅</div>
+                <h3>Breakfast</h3>
+                <p>{{ analysis.breakfast }}</p>
+            </div>
+            <div class="meal-card">
+                <div class="meal-icon">☀️</div>
+                <h3>Lunch</h3>
+                <p>{{ analysis.lunch }}</p>
+            </div>
+            <div class="meal-card">
+                <div class="meal-icon">🌙</div>
+                <h3>Dinner</h3>
+                <p>{{ analysis.dinner }}</p>
+            </div>
+            <div class="meal-card">
+                <div class="meal-icon">🍎</div>
+                <h3>Snacks</h3>
+                <p>{{ analysis.snacks }}</p>
+            </div>
+        </div>
+
+        <!-- Regenerate -->
+        <div class="regen-section">
+            <a href="{% url 'diet_result' %}" class="regen-btn">
+                🔄 Regenerate Diet Plan
+            </a>
+        </div>
+
+        <div class="regen-section">
+            <a href="{% url 'workout' %}" class="regen-btn">
+                YOUR WORKOUT
+            </a>
+        </div>
+
+        {% comment %} <div class="footer">
+            <p>Smart Diet Planner © 2026 • AI-Powered Nutrition</p>
+        </div> {% endcomment %}
+    </div>
+</body>
+</html>
+{% endblock %}

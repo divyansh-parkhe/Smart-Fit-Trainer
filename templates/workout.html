@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Guide - Train Every Muscle</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000000;
+  --bg-card: #000000;
+  --text: #f2f2f2;
+  --text-muted: #7a8194;
+  --border: #262b35;
+  --primary: #e8622a;
+  --primary-end: #e8a020;
+  --secondary: #22262e;
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --gradient-fire: linear-gradient(135deg, #e8622a, #e8a020);
+  --shadow-glow: 0 0 30px rgba(232, 98, 42, 0.3);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== UTILITY ===== */
+.text-gradient-fire {
+  background: var(--gradient-fire);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 55vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 5%, rgba(17,20,24,0.5) 50%, rgba(17,20,24,0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero p {
+  margin-top: 16px;
+  color: var(--text-muted);
+  max-width: 440px;
+  font-size: 1rem;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+
+/* ===== MUSCLE GRID ===== */
+.muscle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 48px 0 64px;
+}
+
+.muscle-card {
+  position: relative;
+  aspect-ratio: 3/2;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+.muscle-card:hover {
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(232, 98, 42, 0.5);
+  transform: scale(1.02);
+}
+
+.muscle-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.muscle-card:hover img { transform: scale(1.1); }
+
+.muscle-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(17,20,24,0.4) 50%, transparent 100%);
+}
+
+.muscle-card .card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  z-index: 2;
+}
+
+.muscle-card h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.muscle-card .tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.muscle-card .count {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ===== EXERCISE PAGE ===== */
+.exercise-page { display: none; min-height: 100vh; }
+.exercise-page.active { display: block; }
+.main-page.hidden { display: none; }
+
+.exercise-hero {
+  position: relative;
+  height: 45vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.exercise-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-hero .hero-overlay {
+  background: linear-gradient(to top, var(--bg) 5%, rgba(17,20,24,0.6) 50%, transparent 100%);
+}
+
+.exercise-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: color 0.2s;
+  font-family: var(--font-body);
+}
+
+.back-btn:hover { color: var(--primary); }
+
+.back-btn svg { width: 16px; height: 16px; }
+
+.exercise-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; }
+.exercise-hero .tagline-sub { font-size: 1.1rem; color: var(--text-muted); margin-top: 8px; }
+
+/* ===== EXERCISE LIST ===== */
+.exercise-list {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exercise-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: row;
+}
+
+.exercise-item:hover {
+  border-color: rgba(232, 98, 42, 0.4);
+  box-shadow: var(--shadow-glow);
+}
+
+.exercise-img {
+  width: 220px;
+  min-height: 180px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.exercise-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-info {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.exercise-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-fire);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: var(--font-display);
+}
+
+.exercise-details { flex: 1; }
+
+.exercise-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exercise-details h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.exercise-badges {
+  display: flex;
+  gap: 10px;
+}
+
+.badge {
+  background: var(--secondary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.exercise-tip {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.exercise-tip span { color: rgba(242,242,242,0.8); }
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .hero-content, .exercise-hero-content { padding: 24px; }
+  .exercise-item { flex-direction: column; }
+  .exercise-img { width: 100%; height: 200px; }
+  .muscle-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== MAIN PAGE ==================== -->
+<div class="main-page" id="mainPage">
+  <!-- Hero -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80" alt="Gym">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">Workout Guide</p>
+      <h1>Train <span class="text-gradient-fire">Every</span><br>Muscle</h1>
+      <p>Select a muscle group below to discover the best exercises, sets, reps, and pro tips.</p>
+    </div>
+  </div>
+
+  <!-- Muscle Grid -->
+  <div class="container">
+    <div class="muscle-grid">
+
+      <div class="muscle-card" onclick="showExercises('biceps')">
+        <img src="https://i.pinimg.com/1200x/b3/d0/14/b3d0142cd6fe9da4c8b9d3ae1933827a.jpg" alt="Biceps">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Biceps</h3>
+          <p class="tagline">Build massive peaks</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('triceps')">
+        <img src="https://i.pinimg.com/736x/ff/80/ed/ff80edad01c19ffa1605c6087213798b.jpg" alt="Triceps">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Triceps</h3>
+          <p class="tagline">Forge powerful arms</p>
+          <span class="count text-gradient-fire">4 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('back')">
+        <img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=600&q=80" alt="Back">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Back</h3>
+          <p class="tagline">Sculpt a V-taper</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('chest')">
+        <img src="https://i.pinimg.com/736x/5e/ee/8f/5eee8f6fd93b3c6106ca3062c5a05b56.jpg" alt="Chest">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Chest</h3>
+          <p class="tagline">Develop a powerful chest</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('legs')">
+        <img src="https://i.pinimg.com/736x/f3/a1/b0/f3a1b0b5cc583c570a8d2bd9c08b0d9e.jpg" alt="Legs">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Legs</h3>
+          <p class="tagline">Never skip leg day</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('shoulders')">
+        <img src="https://i.pinimg.com/736x/60/e8/6e/60e86e83970f3c0a98f9b4592250723a.jpg" alt="Shoulders">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Shoulders</h3>
+          <p class="tagline">Build boulder shoulders</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('abs')">
+        <img src="https://i.pinimg.com/736x/3b/fe/1a/3bfe1ac1f06a6c3b0194e18556b09f17.jpg" alt="Abs">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Abs</h3>
+          <p class="tagline">Chisel your core</p>
+          <span class="count text-gradient-fire">6 Exercises →</span>
+        </div>
+      </div>
+
+      <div class="muscle-card" onclick="showExercises('cardio')">
+        <img src="https://i.pinimg.com/1200x/4c/67/a8/4c67a89ae2d612a870a5834f35d9d697.jpg" alt="Cardio">
+        <div class="card-overlay"></div>
+        <div class="card-info">
+          <h3>Cardio</h3>
+          <p class="tagline">Burn fat, build endurance</p>
+          <span class="count text-gradient-fire">7 Exercises →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer><p>Train hard. Stay consistent. Results will follow. 💪</p></footer>
+</div>
+
+<!-- ==================== BICEPS ==================== -->
+<div class="exercise-page" id="biceps">
+  <div class="exercise-hero">
+    <img src="https://i.pinimg.com/1200x/b3/d0/14/b3d0142cd6fe9da4c8b9d3ae1933827a.jpg" alt="Biceps">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All Muscles
+      </button>
+      <h1>Biceps</h1>
+      <p class="tagline-sub">Build massive peaks</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Barbell Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">01</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Barbell Curl</h3>
+            <div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-12 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Keep elbows pinned to your sides. Squeeze at the top for 1 second.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Hammer Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">02</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Hammer Curl</h3>
+            <div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Targets the brachialis for arm thickness. Use a neutral grip throughout.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://i.pinimg.com/1200x/fc/b8/68/fcb868473d495149138329e7ff12381b.jpg" alt="Incline Dumbbell Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">03</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Incline Dumbbell Curl</h3>
+            <div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Set bench at 45°. Let arms hang fully for a deep stretch.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://i.pinimg.com/1200x/3b/7c/2e/3b7c2e977abff5534d40bb94fdfe3234.jpg" alt="Concentration Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">04</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Concentration Curl</h3>
+            <div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12-15 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Brace elbow against inner thigh. Slow negatives build peak.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://i.pinimg.com/1200x/89/85/80/89858077697235295dc9d759c2c85337.jpg" alt="Preacher Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">05</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Preacher Curl</h3>
+            <div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Don't fully extend at bottom to protect elbow joint.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-item">
+      <div class="exercise-img"><img src="https://i.pinimg.com/1200x/65/71/39/657139e0b4ee96436cf529644b88fb65.jpg" alt="Cable Curl"></div>
+      <div class="exercise-info">
+        <div class="exercise-number">06</div>
+        <div class="exercise-details">
+          <div class="exercise-header">
+            <h3>Cable Curl</h3>
+            <div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12-15 Reps</span></div>
+          </div>
+          <p class="exercise-tip">💡 <span>Constant tension throughout the range of motion.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TRICEPS ==================== -->
+<div class="exercise-page" id="triceps">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1530822847156-5df684ec5ee1?w=1400&q=80" alt="Triceps">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Triceps</h1>
+      <p class="tagline-sub">Forge powerful arms</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://i.pinimg.com/736x/a0/8a/f2/a08af22c9526f49a492994361d23fc6e.jpg" alt="Close-Grip Bench"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Close-Grip Bench Press</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Hands shoulder-width apart. Keep elbows tucked close to body.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://i.pinimg.com/1200x/9b/3f/9e/9b3f9e2cfff88327969925e91b2bdae9.jpg" alt="Skull Crushers"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Skull Crushers</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Lower the bar to your forehead. Control the descent slowly.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://i.pinimg.com/1200x/a6/2c/06/a62c06d1e27269ce1ef52e46314f31bb.jpg" alt="Rope Pushdown"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Tricep Rope Pushdown</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12-15 Reps</span></div></div><p class="exercise-tip">💡 <span>Spread the rope at the bottom and squeeze. Don't lean forward.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://i.pinimg.com/736x/9f/80/8b/9f808b75e5a7f3396ea8c7e0c13d4250.jpg" alt="Overhead Extension"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Overhead Tricep Extension</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Keep upper arms vertical. Feel the deep stretch at the bottom.</span></p></div></div></div>
+
+  </div>
+</div>
+
+<!-- ==================== BACK ==================== -->
+<div class="exercise-page" id="back">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=1400&q=80" alt="Back">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Back</h1>
+      <p class="tagline-sub">Sculpt a V-taper</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=400&q=80" alt="Deadlift"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Deadlift</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">5-8 Reps</span></div></div><p class="exercise-tip">💡 <span>Hinge at hips, keep bar close to shins. Flat back is critical.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&q=80" alt="Pull-Ups"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Pull-Ups</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Wide grip for lats. Pull until chin clears the bar.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?w=400&q=80" alt="Barbell Row"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Barbell Row</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Bend to 45°. Drive elbows back, squeeze shoulder blades together.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1590507621108-433f1a1f5f7c?w=400&q=80" alt="Seated Cable Row"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Seated Cable Row</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Pull to your lower chest. Keep torso upright, no swinging.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Lat Pulldown"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Lat Pulldown</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Pull the bar to upper chest. Lean back slightly.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Single-Arm Row"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Single-Arm Dumbbell Row</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Support with one hand on bench. Drive elbow straight back.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== CHEST ==================== -->
+<div class="exercise-page" id="chest">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1400&q=80" alt="Chest">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Chest</h1>
+      <p class="tagline-sub">Develop a powerful chest</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Flat Bench"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Flat Bench Press</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">6-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Arch your back slightly. Lower bar to mid-chest, drive feet into floor.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?w=400&q=80" alt="Incline Press"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Incline Dumbbell Press</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Set bench at 30-45°. Targets upper chest for a fuller look.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Dumbbell Flyes"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Dumbbell Flyes</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Slight bend in elbows. Lower until you feel a deep chest stretch.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1590507621108-433f1a1f5f7c?w=400&q=80" alt="Cable Crossover"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Cable Crossover</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12-15 Reps</span></div></div><p class="exercise-tip">💡 <span>Cross hands at the bottom for peak contraction.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&q=80" alt="Push-Ups"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Push-Ups</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">15-20 Reps</span></div></div><p class="exercise-tip">💡 <span>Classic compound move. Keep body in a straight plank.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=400&q=80" alt="Decline Bench"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Decline Bench Press</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">8-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Targets lower chest. Use a spotter for safety.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== LEGS ==================== -->
+<div class="exercise-page" id="legs">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=1400&q=80" alt="Legs">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Legs</h1>
+      <p class="tagline-sub">Never skip leg day</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80" alt="Squat"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Barbell Squat</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">6-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Go below parallel. Keep knees tracking over toes.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=400&q=80" alt="Romanian Deadlift"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Romanian Deadlift</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">8-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Slight knee bend, hinge at hips. Feel hamstring stretch.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=400&q=80" alt="Leg Press"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Leg Press</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Feet shoulder-width on platform. Don't lock out knees.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=400&q=80" alt="Lunges"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Walking Lunges</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12 Each</span></div></div><p class="exercise-tip">💡 <span>Long stride for glutes, short stride for quads.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Leg Curl"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Leg Curl</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Squeeze at the top. Slow eccentric for hamstring growth.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80" alt="Calf Raises"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Calf Raises</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">15-20 Reps</span></div></div><p class="exercise-tip">💡 <span>Full range of motion. Pause at the top for 2 seconds.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== SHOULDERS ==================== -->
+<div class="exercise-page" id="shoulders">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=1400&q=80" alt="Shoulders">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Shoulders</h1>
+      <p class="tagline-sub">Build boulder shoulders</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=400&q=80" alt="Overhead Press"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Overhead Press</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">6-10 Reps</span></div></div><p class="exercise-tip">💡 <span>Brace your core. Press straight up, lock out at the top.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Lateral Raises"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Lateral Raises</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">12-15 Reps</span></div></div><p class="exercise-tip">💡 <span>Slight bend in elbows. Raise to shoulder height, control the descent.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?w=400&q=80" alt="Front Raises"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Front Raises</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Alternate arms or use both. Don't swing the weight.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1590507621108-433f1a1f5f7c?w=400&q=80" alt="Face Pulls"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Face Pulls</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">15-20 Reps</span></div></div><p class="exercise-tip">💡 <span>Pull to your face with rope. Externally rotate at the end.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Arnold Press"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Arnold Press</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Rotate palms from facing you to facing forward as you press.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=400&q=80" alt="Reverse Fly"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Reverse Fly</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12-15 Reps</span></div></div><p class="exercise-tip">💡 <span>Bend forward, squeeze shoulder blades. Targets rear delts.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== ABS ==================== -->
+<div class="exercise-page" id="abs">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400&q=80" alt="Abs">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Abs</h1>
+      <p class="tagline-sub">Chisel your core</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Crunches"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Crunches</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">20-25 Reps</span></div></div><p class="exercise-tip">💡 <span>Lift shoulders off the floor. Don't pull on your neck.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&q=80" alt="Hanging Leg Raises"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Hanging Leg Raises</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">10-15 Reps</span></div></div><p class="exercise-tip">💡 <span>Control the swing. Raise legs to 90° or higher.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=400&q=80" alt="Plank"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Plank</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">45-60s</span></div></div><p class="exercise-tip">💡 <span>Keep body in a straight line. Squeeze glutes and core.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Russian Twist"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Russian Twist</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">20 Each</span></div></div><p class="exercise-tip">💡 <span>Lean back at 45°. Rotate torso fully side to side.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=400&q=80" alt="Mountain Climbers"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Mountain Climbers</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">30 Each</span></div></div><p class="exercise-tip">💡 <span>Keep hips low. Drive knees to chest explosively.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1590507621108-433f1a1f5f7c?w=400&q=80" alt="Cable Woodchop"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Cable Woodchop</h3><div class="exercise-badges"><span class="badge">3 Sets</span><span class="badge">12 Each</span></div></div><p class="exercise-tip">💡 <span>Rotate through core, not arms. Control the movement.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== CARDIO ==================== -->
+<div class="exercise-page" id="cardio">
+  <div class="exercise-hero">
+    <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=1400&q=80" alt="Cardio">
+    <div class="hero-overlay"></div>
+    <div class="exercise-hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All Muscles</button>
+      <h1>Cardio</h1>
+      <p class="tagline-sub">Burn fat, build endurance</p>
+    </div>
+  </div>
+  <div class="exercise-list">
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=400&q=80" alt="Treadmill"></div><div class="exercise-info"><div class="exercise-number">01</div><div class="exercise-details"><div class="exercise-header"><h3>Treadmill Running</h3><div class="exercise-badges"><span class="badge">1 Set</span><span class="badge">20-30 Min</span></div></div><p class="exercise-tip">💡 <span>Start with a 5-min warm-up walk. Gradually increase speed.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=400&q=80" alt="Jump Rope"></div><div class="exercise-info"><div class="exercise-number">02</div><div class="exercise-details"><div class="exercise-header"><h3>Jump Rope</h3><div class="exercise-badges"><span class="badge">5 Sets</span><span class="badge">2 Min Each</span></div></div><p class="exercise-tip">💡 <span>Stay on the balls of your feet. Keep wrists relaxed.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400&q=80" alt="Cycling"></div><div class="exercise-info"><div class="exercise-number">03</div><div class="exercise-details"><div class="exercise-header"><h3>Stationary Cycling</h3><div class="exercise-badges"><span class="badge">1 Set</span><span class="badge">25-40 Min</span></div></div><p class="exercise-tip">💡 <span>Alternate between high and low intensity for HIIT effect.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?w=400&q=80" alt="Rowing"></div><div class="exercise-info"><div class="exercise-number">04</div><div class="exercise-details"><div class="exercise-header"><h3>Rowing Machine</h3><div class="exercise-badges"><span class="badge">1 Set</span><span class="badge">15-20 Min</span></div></div><p class="exercise-tip">💡 <span>Drive with legs first, then pull with arms. Full body workout.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=400&q=80" alt="Burpees"></div><div class="exercise-info"><div class="exercise-number">05</div><div class="exercise-details"><div class="exercise-header"><h3>Burpees</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">15 Reps</span></div></div><p class="exercise-tip">💡 <span>Full range: squat, jump back, push-up, jump up. No shortcuts.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80" alt="Box Jumps"></div><div class="exercise-info"><div class="exercise-number">06</div><div class="exercise-details"><div class="exercise-header"><h3>Box Jumps</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">10-12 Reps</span></div></div><p class="exercise-tip">💡 <span>Land softly with bent knees. Step down, don't jump down.</span></p></div></div></div>
+    <div class="exercise-item"><div class="exercise-img"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&q=80" alt="Battle Ropes"></div><div class="exercise-info"><div class="exercise-number">07</div><div class="exercise-details"><div class="exercise-header"><h3>Battle Ropes</h3><div class="exercise-badges"><span class="badge">4 Sets</span><span class="badge">30s Each</span></div></div><p class="exercise-tip">💡 <span>Alternate arms for waves. Keep core tight throughout.</span></p></div></div></div>
+  </div>
+</div>
+
+<!-- ===== MINIMAL JS FOR SHOW/HIDE (replace with Django URLs if needed) ===== -->
+<script>
+function showExercises(id) {
+  document.getElementById('mainPage').classList.add('hidden');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function goBack() {
+  document.querySelectorAll('.exercise-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('mainPage').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
+
+{% comment %} 
+{% block extra_css %}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: white;
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #000000, rgba(4, 8, 12, 0.1));
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            max-width: 600px;
+            
+        }
+        .hero  .workout-title {
+           color: #ff6b00;   /* Yaha apna color daalo */
+           font-weight: bold;
+           letter-spacing: 3px;  
+           font-size:30px;
+           font-family: 'Oswald', sans-serif;
+           margin-bottom:0;
+           
+        }
+        .hero  .highlight  {
+              color: #ff6b00;
+              font-family: 'Oswald', sans-serif;
+              font-size: 110px;
+              font-weight: bold;
+              margin:0;
+              margin-bottom:0;
+           
+        }
+        .hero .highlight_1 {
+            color: #fcfcfc;
+            font-family: 'Oswald', sans-serif;
+            font-size: 90px;
+            font-weight: bold;
+            margin:0;
+            margin-top:0;
+        }
+        .hero .muscle{
+          color: #fcfcfc;
+            font-family: 'Oswald', sans-serif;
+            font-size: 90px;
+            font-weight: bold;
+            margin:0;
+        }  
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            height: 220px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #040811, rgba(0,0,0,0.3));
+        }
+
+        .card-content {
+            position: relative;
+            bottom: 100px;
+            text-align:center;
+            align-items:center;
+            justify-content:center;
+            
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 24px;
+           
+        }
+
+        .card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #ccc;
+            text-align:center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            color: #aaa;
+
+        }
+        
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 30px rgba(249,115,22,0.3);
+        }
+    </style>
+{% endblock %}
+{% block content %}
+
+
+<div class="hero">
+    <img src= 'https://i.pinimg.com/736x/79/6a/d2/796ad238bf1c504f8dfe149a868c1194.jpg' , alt="Gym">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="workout-title">Workout Guide</p>
+        <p class="highlight_1">Train <span class="highlight">Every</span><br><span class="muscle">Muscle</span></p>
+        <p>Select a muscle group below to discover the best exercises, sets, reps, and pro tips.</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Choose Your <span class="highlight">Target</span></h2>
+
+    <div class="grid">
+
+        <!-- Card -->
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/b3/d0/14/b3d0142cd6fe9da4c8b9d3ae1933827a.jpg" alt="Biceps">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Biceps</h3>
+                <p class='discription'>Build massive peaks</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/5e/ee/8f/5eee8f6fd93b3c6106ca3062c5a05b56.jpg" alt="Chest">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Chest</h3>
+                <p>Develop a powerful chest</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/f3/a1/b0/f3a1b0b5cc583c570a8d2bd9c08b0d9e.jpg" alt="Legs">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Legs</h3>
+                <p>Never skip leg day</p>
+            </div>
+        </div>
+      
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/3b/fe/1a/3bfe1ac1f06a6c3b0194e18556b09f17.jpg" alt="abs">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Abs</h3>
+                <p>chisle your core</p>
+            </div>
+        </div>
+          <!-- Shoulders -->
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/60/e8/6e/60e86e83970f3c0a98f9b4592250723a.jpg" alt="shoulder">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Shoulders</h3>
+                <p>Build round delts</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/64/8a/36/648a367f030121978085d31f7f05fc30.jpg" alt="back">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>back</h3>
+                <p>Build a Strong Back</p>
+            </div>
+        </div>
+        <!-- Triceps -->
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/ff/80/ed/ff80edad01c19ffa1605c6087213798b.jpg" alt="triceps">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Triceps</h3>
+                <p>Thicken your arms</p>
+            </div>
+        </div>
+
+        <!-- Cardio -->
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/4c/67/a8/4c67a89ae2d612a870a5834f35d9d697.jpg" alt="cardio">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h3>Cardio</h3>
+                <p>Burn fat & boost stamina</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    </div>
+</div>
+
+<footer>
+    Train hard. Stay consistent. Results will follow. 💪
+</footer>
+
+
+
+{% endblock %}
+ {% endcomment %} 
+
+
+
+
+

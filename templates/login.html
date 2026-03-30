@@ -1,0 +1,79 @@
+{% extends 'signup.html'%}
+
+
+
+{%block body %}
+<body>
+
+<div class="container">
+
+    <!-- LEFT HERO -->
+    <div class="hero-section">
+        <img src="https://i.pinimg.com/736x/ec/51/99/ec5199f522b01fe22ed5222b6586a45c.jpg"
+             alt="Fitness motivation"
+             class="hero-image">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="logo">
+                <div class="logo-icon">🏋️</div>
+                <span class="logo-text">SMARTFIT TRAINER</span>
+            </div>
+
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-white">TRANSFORM</span><br>
+                    <span class="title-gradient">YOUR BODY</span>
+                </h1>
+                <p class="hero-description">
+                    WITH AI SMARTFIT TRAINNER .
+                </p>
+            </div>
+            <br>
+
+            <div class="hero-footer">
+                <div class="footer-line"></div>
+                <p class="footer-text">START YOUR FITNESS JOURNEY TODAY</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="form-section">
+    <div class="form-container">
+
+        <div class="form-header">
+            <h2 class="form-title">WELCOME TO SMARTFIT TRAINER</h2>
+            <p class="form-subtitle">Login to continue</p>
+        </div>
+
+        <!-- IMPORTANT: use signup-form class -->
+        <form class="login-form" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" id="username" class="form-input" placeholder="Enter username" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" id="password"class="form-input" placeholder="Enter password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <br>
+        <p class="account-text">
+            Don't have an account?
+            <a href="{% url 'signup' %}" class="account-created">Sign up</a>
+        </p>
+
+    </div>
+</div>
+
+
+
+</body> 
+{%endblock body%}

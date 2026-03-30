@@ -1,0 +1,227 @@
+{% load static %}
+{% if email_exists %}
+<div style="text-align:center; margin-bottom:20px;">
+    <p style="color:orange; font-weight:bold;">
+        This email is already registered ✅
+    </p>
+
+    <a href="{% url 'diet_result'%}">
+        <button type="button" class="btn-primary">
+            Go to Your Diet Plan
+        </button>
+    </a>
+</div>
+{% endif %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Fit Trainer - Registration</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-icon">
+            </div>
+            <h1 class="hero-title">Smart-Fit Trainer</h1>
+            <p class="subtitle">Transform your body, elevate your mind. Start your fitness journey today.</p>
+            <div class="glow-line"></div>
+        </header>
+
+        <!-- Form -->
+        <form method="POST" action="{% url 'register' %}" class="form-container">
+            {% csrf_token %}
+            
+            <div class="form-header">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <h2>Member Registration</h2>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Personal Information
+                </h3>
+                <div class="form-grid form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 234 567 890">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="age">Age</label>
+                        <input type="number" id="age" name="age" class="form-input" placeholder="25" min="16" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="gender">Gender</label>
+                        <select id="gender" name="gender" class="form-select" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body Metrics -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                    Body Metrics
+                </h3>
+                <div class="form-grid form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" class="form-input" placeholder="175" min="100" max="250" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="current_weight">Current Weight (kg)</label>
+                        <input type="number" id="current_weight" name="current_weight" class="form-input" placeholder="75" min="30" max="300" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="target_weight">Target Weight (kg)</label>
+                        <input type="number" id="target_weight" name="target_weight" class="form-input" placeholder="70" min="30" max="300" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fitness Goals -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                    Fitness Goals & Preferences
+                </h3>
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="fitness_goal">Fitness Goal</label>
+                        <select id="fitness_goal" name="fitness_goal" class="form-select" required>
+                            <option value="">Select Goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="weight-gain">Weight Gain</option>
+                            <option value="muscle-building">Muscle Building</option>
+                            <option value="fitness">General Fitness</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="fitness_level">Fitness Level</label>
+                        <select id="fitness_level" name="fitness_level" class="form-select" required>
+                            <option value="">Select Level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="workout_preference">Workout Preference</label>
+                        <select id="workout_preference" name="workout_preference" class="form-select" required>
+                            <option value="">Select Preference</option>
+                            <option value="home">Home Workout</option>
+                            <option value="gym">Gym Workout</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="experience_level">Experience Level</label>
+                        <select id="experience_level" name="experience_level" class="form-select" required>
+                            <option value="">Select Experience</option>
+                            <option value="new">New to Fitness</option>
+                            <option value="some-experience">Some Experience</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                         <label class="form-label" for="diet_type">Diet Preference</label>
+                         <select id="diet_type" name="diet_type" class="form-select" required>
+                         <option value="">Select Diet Type</option>
+                         <option value="veg">Vegetarian</option>
+                         <option value="nonveg">Non-Vegetarian</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Schedule -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                        <line x1="16" x2="16" y1="2" y2="6"></line>
+                        <line x1="8" x2="8" y1="2" y2="6"></line>
+                        <line x1="3" x2="21" y1="10" y2="10"></line>
+                    </svg>
+                    Training Schedule
+                </h3>
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="training_frequency">Training Frequency (Days per Week)</label>
+                        <select id="training_frequency" name="training_frequency" class="form-select" required>
+                            <option value="">Select Days</option>
+                            <option value="1-2">1-2 Days</option>
+                            <option value="3-4">3-4 Days</option>
+                            <option value="5-6">5-6 Days</option>
+                            <option value="7">Everyday</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                    </svg>
+                    Health Information
+                </h3>
+                <div class="form-group">
+                    <label class="form-label" for="injuries">Any Injuries or Medical Conditions</label>
+                    <textarea id="injuries" name="injuries" class="form-textarea" placeholder="Please describe any injuries, medical conditions, or physical limitations we should know about..."></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary">SUBMIT</button>
+            
+
+            <p class="form-footer">By registering, you agree to our Terms of Service and Privacy Policy.</p>
+        </form>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+            <p>© 2026 Smart-Fit Trainer. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
